@@ -30,7 +30,8 @@
   // Bump POLICY_VERSION whenever the cookie inventory changes → forces re-consent (renewal).
   // 2026-08-06: added the `marketing` category (LinkedIn / Google Ads) to the inventory.
   // 2026-11-06: added Meta Pixel to the marketing inventory.
-  var POLICY_VERSION = '2026-11-06';
+  // 2026-11-29: added the Google tag (Google Tag Manager container → Google Analytics) to the analytics inventory.
+  var POLICY_VERSION = '2026-11-29';
   var MAX_AGE_DAYS = 730;                  // 24 months
   var CLARITY_TAG = window.AITA_CLARITY_TAG || 'v4y0cwaq68';
   var GFONTS = window.AITA_GFONTS || [];
@@ -39,6 +40,9 @@
   var LINKEDIN_PARTNER_ID = window.AITA_LINKEDIN_PARTNER_ID || '';
   var GADS_ID = window.AITA_GADS_ID || '';
   var META_PIXEL_ID = window.AITA_META_PIXEL_ID || '1007963848332064';
+  // Google tag (Tag Manager container). Loaded only after analytics or marketing consent; Google Consent Mode v2
+  // tells the container's tags exactly which storage the visitor allowed (default: everything denied).
+  var GTM_ID = window.AITA_GTM_ID || 'GTM-NJB3PNPZ';
   // Root-absolute so the link resolves from sub-directory pages (platform/, powerconnect2026/) too.
   var POLICY_URL = window.AITA_POLICY_URL || '/legal/cookies';
   var BEACON_ENABLED = false;              // server-side evidentiary log (see maybeBeacon) — off until /api/consent-log exists
@@ -268,6 +272,30 @@
   }
 
   // ---- Effects (idempotent) ----------------------------------------------
+  // Google Consent Mode v2 default: queued before any Google tag can load, so nothing is stored without consent.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+
+  function googleConsent(categories) {
+    var ad = categories.marketing ? 'granted' : 'denied';
+    window.gtag('consent', 'update', { ad_storage: ad, ad_user_data: ad, ad_personalization: ad, analytics_storage: categories.analytics ? 'granted' : 'denied' });
+  }
+
+  var gtmLoaded = false;
+  function loadGoogleTag() {
+    if (gtmLoaded || !GTM_ID) return;
+    gtmLoaded = true;
+    addScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID));
+    window.gtag('js', new Date());
+  }
+
+  // Google Analytics cookies carry the property id in their name (_ga_XXXX), so collect them by prefix.
+  function googleAnalyticsCookies() {
+    return document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); })
+      .filter(function (n) { return /^(_ga|_gid|_gat)/.test(n); });
+  }
+
   var clarityLoaded = false;
   function loadClarity() {
     if (clarityLoaded || window.clarity) return;
@@ -367,9 +395,11 @@
   function applyConsent(categories, priorActive) {
     if (categories.analytics) loadClarity();
     clarityConsent(categories);
+    googleConsent(categories);
+    if (categories.analytics || categories.marketing) loadGoogleTag();
     if (!categories.analytics && priorActive && priorActive.analytics) {
       // Withdrawn after being active this session → purge cookies and reload for a clean state.
-      clearCookies(CLARITY_COOKIES);
+      clearCookies(CLARITY_COOKIES.concat(googleAnalyticsCookies()));
       reloadSoon();
       return;
     }
