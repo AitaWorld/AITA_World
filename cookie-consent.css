@@ -328,3 +328,6 @@
   /* «Settings» becomes a quiet text button under the two equal choices */
   .cc-banner .cc-btn--configure { grid-column: 1 / -1; border-color: transparent; padding: 6px; text-decoration: underline; text-underline-offset: 3px; }
 }
+/* 29.11.2026: «Reject all» — dark with a full white outline (same size and contrast of text as «Accept all») */
+.cc-btn--reject { background: transparent; color: #ffffff; border-color: #ffffff; }
+.cc-btn--reject:hover { background: rgba(255, 255, 255, 0.1); border-color: #ffffff; }
