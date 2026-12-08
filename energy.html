@@ -24,7 +24,8 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding:40px 0;font-s
 footer .w{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
 footer b{color:#111;font-size:16px;margin-right:12px}
 @media(max-width:760px){.w{padding:0 20px}nav .w{grid-template-columns:1fr auto;height:56px}.links{display:none}h2{font-size:32px}}
-</style></head><body>
+</style><style>/* Safari: iframe з pointer-events:none все одно ловить прокрутку; прозорий шар зверху віддає її сторінці */.shot.fr::after,.dp-scr::after,.vp.ro::after{content:"";position:absolute;inset:0;z-index:5}</style>
+</head><body>
 <nav><style id="hdr">
 /* шапка — одна для всіх сторінок (еталон — головна, 28.10.2026) */
 body>nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e6e6e6;font:16px/1.5 "Golos Text",-apple-system,"Segoe UI",sans-serif;color:#111}
