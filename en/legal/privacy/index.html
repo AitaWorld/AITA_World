@@ -70,7 +70,7 @@ footer b{color:#111;font-size:16px;margin-right:12px}
                 <h1>Privacy Policy</h1>
                 <p class="legal-meta">
                     <strong>Effective Date:</strong> February 3, 2025 |
-                    <strong>Last Updated:</strong> November 6, 2026
+                    <strong>Last Updated:</strong> December 8, 2026
                 </p>
             </header>
 
@@ -215,7 +215,7 @@ footer b{color:#111;font-size:16px;margin-right:12px}
                 <h2>14. Use of Google API Services and User Data</h2>
                 <p>This section applies to users who connect a Google account to the AITA Platform.</p>
                 <p><strong>14.1. Limited Use Compliance:</strong> AITA’s use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the <strong>Limited Use requirements</strong>.</p>
-                <p>Google user data is used strictly to provide in-app features (sign-in, email-to-CRM linking, calendar sync), is never used for advertising, and is never used to train general-purpose AI models.</p>
+                <p>Google user data is used strictly to provide in-app features (sign-in, email-to-CRM linking, calendar sync, publishing videos to a connected YouTube channel), is never used for advertising, and is never used to train general-purpose AI models.</p>
 
                 <p><strong>14.2. Scopes Requested:</strong></p>
                 <div class="table-responsive">
@@ -243,11 +243,18 @@ footer b{color:#111;font-size:16px;margin-right:12px}
                                 <td>Calendar events, times, attendees</td>
                                 <td>In-platform calendar sync and scheduling conflict prevention</td>
                             </tr>
+                            <tr>
+                                <td><code>youtube.upload</code>, <code>youtube.readonly</code></td>
+                                <td>YouTube channel ID and name; status and public statistics (views, likes, comment count) of videos published from Aita</td>
+                                <td>Social media module: publishing the videos you schedule to your YouTube channel and showing how they perform</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <p><strong>14.3. Data Revocation:</strong> You can revoke access anytime in Platform settings or via Google Security at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>. Synced data is deleted within 30 days of disconnect.</p>
+
+                <p><strong>14.4. YouTube API Services:</strong> The Social media module uses YouTube API Services. By connecting a YouTube channel you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>; how Google handles your data is described in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Aita uploads only the videos you or your team schedule, to the channel you selected, and reads their status and public statistics; it does not access your channel’s other videos, comments, subscribers or YouTube Analytics. Aita stores the channel ID and name, links to the videos it published and the OAuth tokens (encrypted at rest). This data is not sold or shared with third parties, except the infrastructure providers listed among our <a href="/en/legal/subprocessors">sub-processors</a>. Disconnecting the channel in Aita deletes the stored tokens immediately; you can also revoke Aita’s access at <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">security.google.com/settings/security/permissions</a>. To have the remaining channel data deleted, write to <a href="mailto:privacy@aita.world">privacy@aita.world</a>; we delete it within 30 days.</p>
             </section>
 
             <section class="legal-section">
