@@ -1,0 +1,80 @@
+# Aita
+
+> Aita is a workspace for energy companies: leads, projects, documents and the team in one place. Clients, projects, knowledge and AI agents in one system.
+
+The site is published in six languages: Ukrainian (/uk/), English (/en/), Spanish (/es/), Polish (/pl/), Hungarian (/hu/) and German (/de/). The web app is at https://app.aita.world.
+
+## Main pages (English)
+
+- [Home](https://www.aita.world/en/): Aita, the workspace for energy businesses
+- [Modules](https://www.aita.world/en/modules): the module catalogue; all modules are included in every package
+- [Pricing](https://www.aita.world/en/pricing): all modules in every plan, unlimited users; prices in euros excluding VAT, billed monthly; Free, Start and Medium packages
+- [Download](https://www.aita.world/en/download): Aita for Mac, iPhone, iPad and Android
+- [Energy](https://www.aita.world/en/energy): solar and BESS projects in one place, from site to documents
+- [Free demo](https://www.aita.world/en/demo): we'll show Aita in action and answer your questions
+- [Team](https://www.aita.world/en/about): the people building Aita
+
+## Main pages (Ukrainian)
+
+- [Головна](https://www.aita.world/uk/): Aita, простір для енергетичного бізнесу
+- [Модулі](https://www.aita.world/uk/modules): каталог модулів; усі модулі входять у кожен пакет
+- [Ціни](https://www.aita.world/uk/pricing): усі модулі в кожному пакеті, безліміт користувачів; ціни в євро без ПДВ, оплата щомісяця
+- [Завантажити](https://www.aita.world/uk/download): Aita для Mac, iPhone, iPad та Android
+- [Енергетика](https://www.aita.world/uk/energy): проєкт СЕС і BESS в одному місці, від ділянки до документів
+- [Безкоштовне демо](https://www.aita.world/uk/demo): покажемо Aita в роботі й відповімо на ваші питання
+- [Команда](https://www.aita.world/uk/about): люди, які створюють Aita
+
+## Modules (English)
+
+- [Business Plans](https://www.aita.world/en/modules/business-plans): Plans with versions and AI drafts
+- [Calendar](https://www.aita.world/en/modules/calendar): Meetings, tasks and time booking
+- [Chat](https://www.aita.world/en/modules/chat): Team conversations next to tasks and projects
+- [Companies](https://www.aita.world/en/modules/companies): A catalog of partner companies on the platform
+- [Competitors](https://www.aita.world/en/modules/competitors): A registry of rivals and an “us vs them” matrix
+- [Contacts](https://www.aita.world/en/modules/contacts): Everyone you work with in one database
+- [Contractor portal](https://www.aita.world/en/modules/contractor): Your services on the storefront for clients
+- [Contracts](https://www.aita.world/en/modules/contracts): Contract approval in one room
+- [Dashboard](https://www.aita.world/en/modules/dashboard): Key metrics on one screen
+- [Decision Log](https://www.aita.world/en/modules/decisions): Decisions with reasons and evidence
+- [Drafts](https://www.aita.world/en/modules/drafts): Documents edited by people and agents
+- [Finance](https://www.aita.world/en/modules/finance): Balances, payments, debts and plan on one screen
+- [Goals](https://www.aita.world/en/modules/goals): Goals whose progress is calculated automatically
+- [Knowledge base](https://www.aita.world/en/modules/knowledge-base): Company policies and instructions
+- [Leads](https://www.aita.world/en/modules/leads): The client's path from first request to deal
+- [Mail](https://www.aita.world/en/modules/mail): Gmail or Outlook next to your clients
+- [Meeting notetaker](https://www.aita.world/en/modules/meeting-notes): Meeting recording, transcript and summary
+- [My questions](https://www.aita.world/en/modules/my-questions): A short question to a colleague or agent, with a deadline
+- [Network](https://www.aita.world/en/modules/network): Colleagues, contacts and partners in one list
+- [Notes](https://www.aita.world/en/modules/notes): Notes, photos and voice that become tasks
+- [Orders](https://www.aita.world/en/modules/orders): Customer orders from confirmation to delivery
+- [Organizations](https://www.aita.world/en/modules/organizations): Client companies, suppliers and partners
+- [Overview](https://www.aita.world/en/modules/overview): Company strategy on one page
+- [Planning](https://www.aita.world/en/modules/planning): A plan on a canvas together with the agent
+- [Plugin Marketplace](https://www.aita.world/en/modules/plugins): Extensions for the platform
+- [Manage Products](https://www.aita.world/en/modules/products): Equipment catalog, prices and markups
+- [Progress review](https://www.aita.world/en/modules/progress-review): A weekly update of all goals
+- [Projects](https://www.aita.world/en/modules/projects): Every site from idea to launch
+- [Queue](https://www.aita.world/en/modules/queue): Everything waiting for your response in one list
+- [SPV](https://www.aita.world/en/modules/spv): Project companies and ownership
+- [Dataroom](https://www.aita.world/en/modules/storage): Company documents with folders and access control
+- [Tasks](https://www.aita.world/en/modules/tasks): The work of the team and agents on one board
+- [User Groups](https://www.aita.world/en/modules/user-groups): Different terms for different buyers
+- [Vision and mission](https://www.aita.world/en/modules/vision): Where the company is heading and why
+- [Weekly summary](https://www.aita.world/en/modules/weekly-summary): The week's problems and a task for each
+- [Services market](https://www.aita.world/en/modules/work-market): Contractors for engineering and construction works
+
+## Blog (English)
+
+- [Blog](https://www.aita.world/en/blog): how companies work in Aita, scenarios from real platform screens
+- [Hand off the routine once](https://www.aita.world/en/blog-agents): an AI persona works in your company under its own name
+- [The whole client history in one card](https://www.aita.world/en/blog-clients): from the first inquiry to the approved project, everything about the client in one card
+- [The answer no longer depends on who was at the meeting](https://www.aita.world/en/blog-memory): ask company memory, which shows what the answer is based on
+- [Work stays where it's done](https://www.aita.world/en/blog-work): a task comes from the email or meeting itself and becomes a step in the project
+
+## Optional
+
+- [Security and Responsible Disclosure Policy](https://www.aita.world/security)
+- [Privacy Policy](https://www.aita.world/legal/privacy)
+- [Website Terms of Use](https://www.aita.world/legal/terms)
+- [Legal Notice (Aviso Legal)](https://www.aita.world/legal/aviso-legal)
+- [Subprocessor List](https://www.aita.world/legal/subprocessors)
