@@ -14,8 +14,9 @@ const FEED = 'https://downloads.aita.world';
 
 const TARGETS = {
     mac: { dir: 'mac/universal', descriptor: 'latest-mac.yml', ext: '.dmg' },
-    windows: { dir: 'win/x64', descriptor: 'latest.yml', ext: '.exe' },
-    'windows-arm64': { dir: 'win/arm64', descriptor: 'latest.yml', ext: '.exe' },
+    // Одна збірка Windows дає два інсталятори (x64 і arm64), і дескриптор може називати обидва — беремо свій.
+    windows: { dir: 'win/x64', descriptor: 'latest.yml', ext: '.exe', arch: 'x64' },
+    'windows-arm64': { dir: 'win/arm64', descriptor: 'latest.yml', ext: '.exe', arch: 'arm64' },
 };
 
 const ALIASES = {
@@ -29,11 +30,12 @@ const ALIASES = {
 // Ім'я файлу з дескриптора йде в Location — лише безпечні символи, без шляхів.
 const SAFE_FILE = /^[A-Za-z0-9._-]+$/;
 
-function parseDescriptor(yml, ext) {
+function parseDescriptor(yml, ext, arch) {
     const version = (/^version:\s*['"]?([^'"\s]+)/m.exec(yml) || [])[1];
     const urls = [...yml.matchAll(/^\s*-\s*url:\s*['"]?([^'"\s]+)/gm)].map((m) => m[1]);
     const path = (/^path:\s*['"]?([^'"\s]+)/m.exec(yml) || [])[1];
-    const file = urls.find((u) => u.endsWith(ext)) || (path && path.endsWith(ext) ? path : undefined);
+    const candidates = [...urls, path].filter((u) => u && u.endsWith(ext));
+    const file = (arch && candidates.find((u) => u.includes(`-${arch}${ext}`))) || (arch ? undefined : candidates[0]);
     if (!version || !file || !SAFE_FILE.test(file)) return null;
     return { version, file };
 }
@@ -50,7 +52,7 @@ function compareVersions(a, b) {
 async function latest(channel, target, fetchImpl) {
     const res = await fetchImpl(`${FEED}/${channel}/${target.dir}/${target.descriptor}`, { cache: 'no-store' });
     if (!res.ok) return null;
-    const parsed = parseDescriptor(await res.text(), target.ext);
+    const parsed = parseDescriptor(await res.text(), target.ext, target.arch);
     if (!parsed) return null;
     return { version: parsed.version, url: `${FEED}/${channel}/${target.dir}/${parsed.file}` };
 }
