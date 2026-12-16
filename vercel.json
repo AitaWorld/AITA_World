@@ -155,6 +155,14 @@
   ],
   "rewrites": [
     {
+      "source": "/download/:os(mac|macos|windows|win|win-x64|windows-x64|windows-arm64|win-arm64)",
+      "destination": "/api/desktop-download?os=:os"
+    },
+    {
+      "source": "/download/:os(mac|macos|windows|win|win-x64|windows-x64|windows-arm64|win-arm64)/beta",
+      "destination": "/api/desktop-download?os=:os&channel=beta"
+    },
+    {
       "source": "/:lang(uk|en|es|pl|hu|de)/modules/:slug([a-z0-9-]+)",
       "destination": "/:lang/modules/:slug.html"
     },
